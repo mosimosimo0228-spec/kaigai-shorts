@@ -5,7 +5,13 @@
 | 4:00 | GitHub Actions `discover.yml` | 使ってよい海外動画を探し、候補8本と一覧画像を保存 |
 | 7:00 | クラウドのClaude (`AGENT_PROMPT.md`) | 1本選んで台本を書き、push |
 | その直後 | GitHub Actions `render.yml` | 字幕・ナレーション・効果音をつけて動画を書き出し |
+| 9:00 | 自分のPC `src/backup_writer.py` + FreeLLMAPI | 今日の台本がまだ無い日（Claudeの使用制限など）だけ、代わりに書いて push |
 | 続けて | クラウドのClaude + Metricool | 仕上がりを確認し、その日いちばん見られる時刻に予約 |
+
+## 予備の台本係（FreeLLMAPI）
+PC の電源が入っていて、FreeLLMAPI に Google のキーが登録されているときに動きます。鍵は環境変数 `FREELLMAPI_KEY` に入れ、ファイルやGitHubには書きません。
+内容の送り先は Google のモデルだけです。文字数・時刻・出典を検査し、別の確認役も通らなければ、その日は作りません。投稿や予約はしません。
+試すとき: `python src/backup_writer.py --dry-run --force`（push せず `work/` に保存） / 記録: `work/backup.log`
 
 ## 自分のPCで試す
     pip install -r requirements.txt
