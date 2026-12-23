@@ -1,0 +1,27 @@
+name: 素材さがし
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 毎日 4:00 (日本時間)
+  workflow_dispatch:
+env:
+  BOT_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+permissions:
+  contents: write
+concurrency: repo-write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg && pip install -q -r requirements.txt
+      - run: python src/discover.py && python src/prepare.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "素材候補を更新"
+          git pull --rebase origin main && git push origin HEAD:main

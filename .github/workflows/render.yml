@@ -1,0 +1,38 @@
+name: 動画の書き出し
+on:
+  push:
+    paths: ["scripts/*.json"]
+  workflow_dispatch:
+env:
+  BOT_CONTACT: ${{ github.server_url }}/${{ github.repository }}
+permissions:
+  contents: write
+concurrency: repo-write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      voicevox:
+        image: voicevox/voicevox_engine:cpu-0.26.2
+        ports: ["50021:50021"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: 台本だけを受け取り、残りは main の内容を使う
+        run: |
+          mkdir -p "$RUNNER_TEMP/scripts" && cp scripts/*.json "$RUNNER_TEMP/scripts/"
+          git fetch origin main && git checkout -B main origin/main
+          mkdir -p scripts && cp -n "$RUNNER_TEMP"/scripts/*.json scripts/ || true
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra && pip install -q -r requirements.txt
+      - name: 音声エンジンの起動を待つ
+        run: timeout 180 sh -c 'until curl -sf http://127.0.0.1:50021/version; do sleep 3; done'
+      - run: python src/ci_render.py
+        env:
+          TTS: voicevox
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data scripts
+          git diff --cached --quiet || git commit -m "動画を書き出し [skip ci]"
+          git pull --rebase origin main && git push origin HEAD:main

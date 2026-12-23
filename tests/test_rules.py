@@ -1,0 +1,77 @@
+import json
+import pathlib
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import numpy as np  # noqa: E402
+
+import bgm, discover, post_text, render, sfx, tts  # noqa: E402
+
+CFG = json.loads((ROOT / "config.json").read_text("utf-8"))
+SCRIPT = json.loads((ROOT / "scripts/sample-bear.json").read_text("utf-8"))
+
+
+class Rules(unittest.TestCase):
+    def test_license(self):
+        ok = ["CC0", "Public domain", "CC BY 4.0", "CC BY 3.0 us", "cc-by-2.0"]
+        ng = ["CC BY-SA 4.0", "CC BY-NC 4.0", "CC BY-ND 2.0", "CC BY-NC-SA 3.0", "GFDL", "", None, "Copyrighted free use"]
+        for name in ok:
+            self.assertTrue(discover.license_ok(name, CFG["allowed_licenses"]), name)
+        for name in ng:
+            self.assertFalse(discover.license_ok(name, CFG["allowed_licenses"]), name)
+
+    def test_queries_rotate_through_everything(self):
+        every = {(g, q) for g, qs in CFG["queries"].items() for q in qs}
+        days = [discover.todays_queries(CFG, d) for d in range(5)]
+        self.assertTrue(all(len(d) == CFG["queries_per_day"] for d in days))
+        self.assertEqual({q for d in days for q in d}, every)
+
+    def test_shortlist_mixes_genres(self):
+        items = [{"id": f"{g}{q}{n}", "genre": g, "query": q, "score": n} for g in "AB" for q in "xy" for n in range(5)]
+        picks = discover.shortlist(items, 6)
+        self.assertEqual(len({p["id"] for p in picks}), 6)
+        self.assertEqual({p["genre"] for p in picks}, {"A", "B"})
+
+    def test_post_always_has_credit(self):
+        t = post_text.build(SCRIPT, CFG["voicevox_credit"])
+        for part in (SCRIPT["source"]["page"], SCRIPT["source"]["author"], SCRIPT["source"]["license"], CFG["voicevox_credit"]):
+            self.assertIn(part, t["description"])
+
+    def test_voice_and_credit_must_match(self):
+        voices = [{"name": "暁記ミタマ", "styles": [{"id": 122}]}, {"name": "ずんだもん", "styles": [{"id": 3}]}]
+        tts.check_credit(voices, 122, "VOICEVOX:暁記ミタマ")
+        for speaker, credit in ((3, "VOICEVOX:暁記ミタマ"), (122, "暁記ミタマ"), (999, "VOICEVOX:暁記ミタマ")):
+            with self.assertRaises(SystemExit):
+                tts.check_credit(voices, speaker, credit)
+
+    def test_bad_scripts_stop(self):
+        render.check(SCRIPT)
+        for change in ({"source": {**SCRIPT["source"], "license": ""}}, {"title": ["一行だけ"]},
+                       {"scenes": [{"clip": [3, 2], "narration": "あ"}]},
+                       {"scenes": [{"clip": [0, 2], "narration": "あ" * 17}]},
+                       {"scenes": [{"clip": [0, 2], "narration": "あ", "sfx": "nope"}]}):
+            with self.assertRaises(SystemExit):
+                render.check({**SCRIPT, **change})
+
+    def test_every_sound_is_clean(self):
+        for name in sfx.SOUNDS:
+            x = sfx.make(name)
+            self.assertTrue(np.isfinite(x).all() and 0.99 <= np.abs(x).max() <= 1.01 and len(x) < 2 * sfx.RATE, name)
+        self.assertEqual(sfx.parse(["don", "ding@2"], 3), [("don", 0), ("ding", 2)])
+        with self.assertRaises(SystemExit):
+            sfx.parse("ding@3", 3)
+
+    def test_bgm_fills_the_video_and_ducks(self):
+        for mood in bgm.MOODS:
+            x = bgm.make(mood, 12)
+            self.assertEqual(len(x), 12 * sfx.RATE)
+            self.assertTrue(np.isfinite(x).all() and np.abs(x).max() < 1, mood)
+        voice = np.zeros(len(x)); voice[5 * sfx.RATE:7 * sfx.RATE] = 0.5
+        y = bgm.duck(x, voice)
+        self.assertTrue(np.allclose(y[6 * sfx.RATE], x[6 * sfx.RATE] * 0.5) and np.allclose(y[:sfx.RATE], x[:sfx.RATE]))
+
+
+if __name__ == "__main__":
+    unittest.main()

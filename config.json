@@ -1,0 +1,65 @@
+{
+  "queries": {
+    "動物": [
+      "cat playing",
+      "dog playing",
+      "octopus",
+      "crow bird",
+      "elephant baby",
+      "monkey",
+      "otter",
+      "penguin",
+      "parrot talking",
+      "bear"
+    ],
+    "驚き": [
+      "robot",
+      "drone show",
+      "rocket landing",
+      "slow motion",
+      "explosion demolition",
+      "tornado",
+      "volcano eruption",
+      "lightning"
+    ],
+    "海外文化": [
+      "street food",
+      "festival parade",
+      "street performer",
+      "market vendor",
+      "train India",
+      "traditional dance"
+    ],
+    "職人・技術": [
+      "glass blowing",
+      "blacksmith",
+      "pottery making",
+      "factory machine",
+      "candy making",
+      "noodle making"
+    ]
+  },
+  "allowed_licenses": [
+    "cc0",
+    "public domain",
+    "pdm",
+    "cc by 1.0",
+    "cc by 2.0",
+    "cc by 2.5",
+    "cc by 3.0",
+    "cc by 4.0"
+  ],
+  "min_seconds": 8,
+  "max_seconds": 240,
+  "min_height": 480,
+  "per_query": 50,
+  "shortlist_size": 8,
+  "original_audio_volume": 0.08,
+  "voicevox_speaker": 122,
+  "voicevox_credit": "VOICEVOX:暁記ミタマ",
+  "queries_per_day": 8,
+  "posts_per_day": 1,
+  "sfx_volume": 0.4,
+  "bgm_volume": 0.9,
+  "voice_speed": 1.5
+}

@@ -1,0 +1,117 @@
+{
+ "title": [
+  "落とし物のカメラで",
+  "クマが自撮りした結果"
+ ],
+ "place": "アメリカ",
+ "credit_on_screen": "映像: クマ(Tom Scott氏のカメラ) / Public domain",
+ "source": {
+  "id": "commons-134887170",
+  "page": "https://commons.wikimedia.org/wiki/File:Grizzly_Bear_selfie_-_Tom_Scott_-_GX010742.webm",
+  "author": "Non-human animal, using camera equipment owned by Tom Scott",
+  "license": "Public domain",
+  "license_url": "",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Grizzly_Bear_selfie_-_Tom_Scott_-_GX010742.webm/Grizzly_Bear_selfie_-_Tom_Scott_-_GX010742.webm.1080p.vp9.webm"
+ },
+ "scenes": [
+  {
+   "clip": [
+    4.9,
+    6.4
+   ],
+   "focus": 0.3,
+   "narration": "クマの口の中が/ドアップで映った。",
+   "inner": "(クマ)これ食えるんか…？",
+   "inner_color": "red",
+   "sfx": [
+    "dodon",
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    2.0,
+    4.2
+   ],
+   "narration": "撮ったのは/池に落ちていた/1台のGoPro。",
+   "reading": "撮ったのは、池に落ちていた、一台のゴープロ。",
+   "sfx": [
+    "whoosh",
+    "hatena@2"
+   ]
+  },
+  {
+   "clip": [
+    44.3,
+    45.5
+   ],
+   "focus": 0.95,
+   "narration": "拾ったのは人ではなく/まさかのグリズリー。",
+   "inner": "(クマ)なんか落ちてたわ",
+   "inner_color": "yellow",
+   "sfx": [
+    "riser",
+    "shock@1"
+   ]
+  },
+  {
+   "clip": [
+    17.0,
+    20.4
+   ],
+   "narration": "しかも電池が残っていて/池の中で自撮りが/始まってしまう。",
+   "inner": "(クマ)盛れてる？",
+   "inner_color": "blue",
+   "sfx": [
+    "pinpon",
+    "fall@2"
+   ]
+  },
+  {
+   "clip": [
+    74.9,
+    77.0
+   ],
+   "focus": 0.75,
+   "narration": "巨大な爪まで/くっきり映り込んだ。",
+   "sfx": [
+    "don",
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    23.1,
+    25.4
+   ],
+   "narration": "カメラの持ち主は/クマが撮ったのだから/権利は誰にもないと/映像を無料で公開。",
+   "sfx": [
+    "ding",
+    "drumroll@1",
+    "pinpon@3"
+   ]
+  },
+  {
+   "clip": [
+    7.0,
+    8.8
+   ],
+   "narration": "撮影者の欄には今も/人間以外の動物と/書かれている。",
+   "inner": "(クマ)名前で載せてくれ",
+   "inner_color": "yellow",
+   "sfx": [
+    "whoosh",
+    "buzzer@1"
+   ],
+   "pause": 1.0
+  }
+ ],
+ "hashtags": [
+  "海外の反応",
+  "動物",
+  "クマ",
+  "shorts"
+ ],
+ "description": "池に落ちていたGoProを拾ったクマが、自分で自分を撮ってしまった映像です。",
+ "bgm": "comic"
+}
