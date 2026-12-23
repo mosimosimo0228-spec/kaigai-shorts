@@ -41,12 +41,12 @@ def verify_credit(speaker, credit):
         check_credit(json.load(r), speaker, credit)
 
 
-def speak(text, path, speaker, name, speed=1.25):
+def speak(text, path, voice, name):
     path = pathlib.Path(path)
     if name == "voicevox":
-        q = json.loads(_post("/audio_query", {"text": text, "speaker": speaker}))
-        q.update(speedScale=speed, intonationScale=1.2, prePhonemeLength=0.03, postPhonemeLength=0.05)
-        path.write_bytes(_post("/synthesis", {"speaker": speaker}, json.dumps(q).encode()))
+        q = json.loads(_post("/audio_query", {"text": text, "speaker": voice["speaker"]}))
+        q.update(speedScale=voice["speed"], pitchScale=voice["pitch"], intonationScale=voice["intonation"], prePhonemeLength=0.03, postPhonemeLength=0.05)
+        path.write_bytes(_post("/synthesis", {"speaker": voice["speaker"]}, json.dumps(q).encode()))
         return
     # 原稿は環境変数で渡し、PowerShell のコードとして解釈されないようにする
     code = ("Add-Type -AssemblyName System.Speech;"

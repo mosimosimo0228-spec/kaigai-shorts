@@ -1,0 +1,157 @@
+{
+ "style": "skit",
+ "title": [
+  "夜食中のカワウソから",
+  "堂々とカツアゲする奴"
+ ],
+ "credit_on_screen": "引用元：Smithsonian (CC BY 3.0)",
+ "source": {
+  "id": "commons-194882577",
+  "page": "https://commons.wikimedia.org/wiki/File:Otter_vs._Raccoon_-short.webm",
+  "author": "Smithsonian",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Otter_vs._Raccoon_-short.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "crop": [
+   1080,
+   1096,
+   0,
+   248
+  ]
+ },
+ "scenes": [
+  {
+   "clip": [
+    0,
+    2.4
+   ],
+   "focus": 0.1,
+   "narration": "夜中にごちそうを/独り占めしている/カワウソですが",
+   "sfx": [
+    "pop",
+    "hatena@2"
+   ],
+   "zoom": 1.18,
+   "focus_y": 1.0
+  },
+  {
+   "clip": [
+    2.0,
+    3.6
+   ],
+   "focus": 0.1,
+   "zoom": 1.35,
+   "focus_y": 0.85,
+   "line": "うまっ…今日の飯/当たりだわ",
+   "seconds": 1.7
+  },
+  {
+   "clip": [
+    3.4,
+    5.0
+   ],
+   "focus": 0,
+   "zoom": 1.35,
+   "focus_y": 0.6,
+   "narration": "背後から光る目が/近づいてきて",
+   "sfx": [
+    "riser",
+    "shock@1"
+   ]
+  },
+  {
+   "clip": [
+    5.0,
+    6.2
+   ],
+   "focus": 0.1,
+   "zoom": 1.35,
+   "focus_y": 0.75,
+   "line": "お、いいもん/食ってんじゃん",
+   "seconds": 1.6,
+   "sfx": "dodon"
+  },
+  {
+   "clip": [
+    6.2,
+    7.9
+   ],
+   "focus": 0,
+   "line": "え、ちょ、待っ…/それ俺の！！",
+   "seconds": 1.8,
+   "sfx": [
+    "shakin",
+    "boing@1"
+   ],
+   "original_volume": 0.9,
+   "zoom": 1.18,
+   "focus_y": 1.0
+  },
+  {
+   "clip": [
+    7.8,
+    8.9
+   ],
+   "focus": 0,
+   "narration": "力ずくで堂々と/奪い去っていき",
+   "sfx": [
+    "whoosh",
+    "don@1"
+   ],
+   "original_volume": 0.5,
+   "zoom": 1.18,
+   "focus_y": 1.0
+  },
+  {
+   "clip": [
+    9.0,
+    10.3
+   ],
+   "focus": 0.2,
+   "zoom": 1.35,
+   "focus_y": 0.85,
+   "line": "…………え？",
+   "seconds": 1.9,
+   "bgm_stop": true,
+   "original_volume": 0.6
+  },
+  {
+   "clip": [
+    9.4,
+    10.9
+   ],
+   "focus": 0.2,
+   "narration": "カワウソはこの湾で/食物連鎖の頂点に/立つはずなのに",
+   "sfx": [
+    "ding",
+    "drumroll@1"
+   ],
+   "zoom": 1.18,
+   "focus_y": 1.0
+  },
+  {
+   "clip": [
+    10.6,
+    12.4
+   ],
+   "focus": 0.2,
+   "zoom": 1.35,
+   "focus_y": 0.85,
+   "line": "頂点って/なんだっけ…",
+   "seconds": 2.2,
+   "sfx": [
+    "fall",
+    "buzzer@1"
+   ]
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "動物",
+  "カワウソ",
+  "アライグマ",
+  "shorts"
+ ],
+ "description": "夜のデッキでごちそうを食べていたカワウソに、アライグマが堂々と近づいてきて…。※動物のセリフは演出です。"
+}

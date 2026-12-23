@@ -55,6 +55,8 @@ def commons_query(genre, q, limit):
             continue
         meta = {k: plain(str(v.get("value"))) for k, v in info.get("extmetadata", {}).items()}
         files = [d for d in info.get("derivatives", []) if d.get("type", "").startswith("video/webm")]
+        if info.get("mime", "").startswith("video/"):
+            files.append({"src": info["url"], "height": info["height"], "width": info["width"]})   # 縦動画は元の版がいちばん鮮明
         files = [d for d in files if 480 <= min(d.get("height") or 0, d.get("width") or 0) <= 1080]
         if not files:
             continue

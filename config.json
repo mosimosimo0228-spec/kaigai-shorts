@@ -55,13 +55,26 @@
   "per_query": 50,
   "shortlist_size": 8,
   "original_audio_volume": 0.08,
-  "voicevox_speaker": 122,
-  "voicevox_credit": "VOICEVOX:暁記ミタマ",
   "queries_per_genre": 2,
   "max_queries_per_genre": 5,
   "min_hits_per_genre": 3,
   "posts_per_day": 1,
   "sfx_volume": 0.4,
   "bgm_volume": 0.9,
-  "voice_speed": 1.5
+  "styles": {
+    "classic": {
+      "speaker": 122,
+      "credit": "VOICEVOX:暁記ミタマ",
+      "speed": 1.5,
+      "pitch": 0.0,
+      "intonation": 1.2
+    },
+    "skit": {
+      "speaker": 2,
+      "credit": "VOICEVOX:四国めたん",
+      "speed": 1.27,
+      "pitch": -0.02,
+      "intonation": 1.05
+    }
+  }
 }

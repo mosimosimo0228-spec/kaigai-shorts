@@ -47,7 +47,7 @@ def main(target):
         if style:
             chosen.append((sp, style, out / f"{style['id']}.wav"))
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(lambda c: c[2].exists() or tts.speak(LINE, c[2], c[1]["id"], "voicevox"), chosen))
+        list(pool.map(lambda c: c[2].exists() or tts.speak(LINE, c[2], {"speaker": c[1]["id"], "speed": 1.25, "pitch": 0, "intonation": 1.2}, "voicevox"), chosen))
     for sp, style, path in chosen:
         with wave.open(io.BytesIO(path.read_bytes())) as w:
             rate, ch = w.getframerate(), w.getnchannels()

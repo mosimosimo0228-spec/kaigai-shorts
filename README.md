@@ -15,7 +15,7 @@
 VOICEVOX を起動しておくとその声に、なければ Windows の内蔵音声になります。
 
 ## 設定 (`config.json`)
-`queries` 探すジャンル / `posts_per_day` 1日の本数 / `voicevox_speaker` 声の番号（変えたら `voicevox_credit` も必ず変更）
+`queries` 探すジャンル / `posts_per_day` 1日の本数 / `styles` 動画の型ごとの声（classic=暁記ミタマ、skit=四国めたん）
 
 ## 任意: 伸びている動画のリスト
 YouTube Data API のキーを GitHub の Secrets に `YOUTUBE_API_KEY` として入れると、`data/watchlist.json` に
@@ -25,7 +25,12 @@ YouTube Data API のキーを GitHub の Secrets に `YOUTUBE_API_KEY` として
 効果音15種とBGM4種は計算で作った自作音なので、著作権の申し立てを受けません。
 音量は `config.json` の `sfx_volume` と `bgm_volume`。好きな曲を使うときは `assets/bgm/comic.mp3` のように置くと差し替わります（商用利用できる曲だけ）。
 
-## 声
-VOICEVOX:暁記ミタマ（番号122）。[キャラクター規約](https://yogataritobari.studio.site/#rules)では、個人が収益化した動画に使うのは「非商用」扱いで申請不要。
-**法人で運営する場合は事前の問い合わせが必要。** 中傷・政治・特定の思想や団体に関する内容には使えない。説明文のクレジットは消さないこと。
-声を変えるときは `python src/audition.py 190` で聞き比べ用の音声を作り、`voicevox_speaker` と `voicevox_credit` をそろえて直す。食い違うと書き出しが止まる。
+## 動画の型と声
+| 型 | 声 | 見本 |
+|---|---|---|
+| `classic` 解説型 | VOICEVOX:暁記ミタマ | `scripts/sample-bear.json` |
+| `skit` コント型 | VOICEVOX:四国めたん | `scripts/skit-otter.json` |
+
+規約: [暁記ミタマ](https://yogataritobari.studio.site/#rules)（個人の収益化動画は申請不要、**法人は要問い合わせ**） / [四国めたん](https://zunko.jp/con_ongen_kiyaku.html)
+中傷・政治・特定の思想や団体に関する内容には使えない。説明文のクレジットは消さないこと。
+声を変えるときは `config.json` の `styles` で `speaker` と `credit` をそろえて直す。食い違うと書き出しが止まる。

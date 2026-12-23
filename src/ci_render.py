@@ -36,7 +36,7 @@ def main():
         subprocess.run(["gh", "release", "create", f"video-{name}", f"out/{name}.mp4", "--title", name, "--notes", script["source"]["page"]],
                        check=True, cwd=ROOT)
         shutil.copy(ROOT / f"out/{name}.jpg", ready / f"{name}.jpg")
-        info = build(script, cfg["voicevox_credit"])
+        info = build(script, render.voice_of(cfg, script)["credit"])
         info["video_url"] = f"https://github.com/{repo}/releases/download/video-{name}/{name}.mp4"
         (ready / f"{name}.json").write_text(json.dumps(info, ensure_ascii=False, indent=1), "utf-8")
         used.append({"id": script["source"]["id"], "script": name})

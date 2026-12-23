@@ -20,8 +20,8 @@ import web
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, H, FPS, RATE = 1080, 1920, 30, sfx.RATE
-TITLE_H = 400          # 上の見出し帯
-SUB_Y = 1330           # ナレーション字幕の中心
+# classic=見出し帯+心の声 / skit=黒い額縁+黄色いセリフ字幕。top・bottom は映像を置く範囲
+LAYOUT = {"classic": {"top": 400, "bottom": 1920, "sub_y": 1330}, "skit": {"top": 470, "bottom": 1720, "sub_y": 1365}}
 INNER_Y = 1130         # 心の声テロップの中心
 SAFE = 960             # 文字を置く最大幅
 GLOW = {"yellow": ((60, 30, 0), (255, 196, 0)), "red": ((70, 0, 0), (255, 60, 50)), "blue": ((0, 20, 80), (70, 170, 255))}
@@ -35,6 +35,14 @@ def run(*args):
     if p.returncode:
         raise RuntimeError(f"{args[0]} failed:\n{p.stderr[-3000:]}")
     return p.stdout
+
+
+def style_of(script):
+    return script.get("style", "classic")
+
+
+def voice_of(cfg, script):
+    return cfg["styles"][style_of(script)]
 
 
 @functools.lru_cache(None)
@@ -65,8 +73,33 @@ def text_layer(text, y, size, fill, stroke, width, glow=None):
     return img
 
 
+def line_layer(text, y):
+    """登場人物のセリフ。黄緑の字に細い黒ふち。/ で改行し、下端をそろえて上へ積む。"""
+    img = Image.new("RGBA", (W, H))
+    d, lines = ImageDraw.Draw(img), text.split("/")
+    f = min((fitted(t, 74) for t in lines), key=lambda f: f.size)
+    for i, t in enumerate(reversed(lines)):
+        d.text((W / 2, y - i * (f.size + 14)), t, font=f, fill=(222, 255, 60), stroke_width=6, stroke_fill="black", anchor="mm")
+    return img
+
+
+def skit_header(script):
+    """黒い額縁に、丸く太らせた黄色と赤の見出し。左下に引用元。"""
+    img, box = Image.new("RGBA", (W, H)), LAYOUT["skit"]
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, box["top"]), fill="black")
+    d.rectangle((0, box["bottom"], W, H), fill="black")
+    for text, y, color in zip(script["title"], (286, 404), ((255, 226, 38), (240, 72, 38))):
+        d.text((W / 2, y), text, font=fitted(text, 104), fill=color, stroke_width=1, stroke_fill=color, anchor="mm")
+    d.text((70, 1530), script["credit_on_screen"], font=font(40), fill=(255, 255, 255, 235), stroke_width=2, stroke_fill=(0, 0, 0, 150), anchor="lm")
+    return img
+
+
 def header(script):
     """常に出しておく見出し。2行目を強調し、国名ラベルと出典も添える。"""
+    if style_of(script) == "skit":
+        return skit_header(script)
+    TITLE_H = LAYOUT["classic"]["top"]
     img = Image.new("RGBA", (W, H))
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, TITLE_H), fill=(10, 10, 10, 255))
@@ -115,8 +148,13 @@ def check(script):
         a, b = s["clip"]
         if not 0 <= a < b:
             raise SystemExit(f"scene {n}: clip の範囲が不正です")
-        sfx.parse(s.get("sfx"), len(s["narration"].split("/")))
-        for chunk in s["narration"].split("/"):
+        if ("narration" in s) == ("line" in s):
+            raise SystemExit(f"scene {n}: narration か line のどちらか一方を書いてください")
+        if "line" in s and not 0.5 <= s.get("seconds", 0) <= 8:
+            raise SystemExit(f"scene {n}: line には seconds（0.5〜8秒）が必要です")
+        chunks = s.get("narration", s.get("line")).split("/")
+        sfx.parse(s.get("sfx"), len(chunks))
+        for chunk in chunks:
             if len(chunk) > 16:
                 raise SystemExit(f"scene {n}: 字幕が長すぎます（16文字まで）: {chunk}")
 
@@ -128,13 +166,14 @@ def fetch(src, work):
     return local
 
 
-def scene_video(src, scene, length, out):
+def scene_video(src, scene, length, out, box, crop=None):
     a, b = scene["clip"]
     speed = min(1.0, (b - a) / length)      # 素材が短い場面はスローで埋める
     speed = max(speed, 0.5)
     zoom = scene.get("zoom", 1.0)
     focus = scene.get("focus", 0.5)         # 横長動画のどこを見せるか (0=左 1=右)
-    area = H - TITLE_H
+    area = box["bottom"] - box["top"]
+    cut = "crop={}:{}:{}:{},".format(*crop) if crop else ""   # 元動画に焼き込まれた黒帯を外す
     if scene.get("fit") == "full":          # 横長のまま見せ、背景はぼかす
         vf = (f"split[a][b];[a]scale={W}:{area}:force_original_aspect_ratio=increase,crop={W}:{area},boxblur=30:2,eq=brightness=-0.25[bg];"
               f"[b]scale={W}:-2[fg];[bg][fg]overlay=0:{'(H-h)*0.38'}")
@@ -142,8 +181,8 @@ def scene_video(src, scene, length, out):
         vf = (f"scale={int(W * zoom)}:{int(area * zoom)}:force_original_aspect_ratio=increase,"
               f"crop={W}:{area}:(iw-{W})*{focus}:(ih-{area})*{scene.get('focus_y', 0.5)}")
     run("ffmpeg", "-v", "error", "-y", "-ss", a, "-t", b - a, "-i", src, "-an", "-filter_complex",
-        f"[0:v]setpts=(PTS-STARTPTS)/{speed},{vf},fps={FPS},tpad=stop_mode=clone:stop_duration=20,"
-        f"pad={W}:{H}:0:{TITLE_H},setsar=1,format=yuv420p",
+        f"[0:v]setpts=(PTS-STARTPTS)/{speed},{cut}{vf},fps={FPS},tpad=stop_mode=clone:stop_duration=20,"
+        f"pad={W}:{H}:0:{box['top']},setsar=1,format=yuv420p",
         "-t", f"{length:.4f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", 17, out)
 
 
@@ -155,6 +194,7 @@ def main(path):
     work = ROOT / "work" / path.stem
     work.mkdir(parents=True, exist_ok=True)
     (ROOT / "out").mkdir(exist_ok=True)
+    voice, box = voice_of(cfg, script), LAYOUT[style_of(script)]
     src = fetch(script["source"], work)
     probe = json.loads(run("ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", src))
     total_src = float(probe["format"]["duration"])
@@ -165,11 +205,15 @@ def main(path):
 
     engine = tts.engine()
     if engine == "voicevox":
-        tts.verify_credit(cfg["voicevox_speaker"], cfg["voicevox_credit"])
+        tts.verify_credit(voice["speaker"], voice["credit"])
     voices, lengths = [], []
     for n, s in enumerate(script["scenes"]):
+        if "line" in s:
+            voices.append(np.zeros(0))
+            lengths.append(round(s["seconds"] * FPS) / FPS)
+            continue
         wav = work / f"v{n}.wav"
-        tts.speak(s.get("reading") or s["narration"].replace("/", ""), wav, cfg["voicevox_speaker"], engine, cfg["voice_speed"])
+        tts.speak(s.get("reading") or s["narration"].replace("/", ""), wav, voice, engine)
         v = trim(read_audio(wav))
         voices.append(v / max(0.01, np.abs(v).max()))
         frames = round((len(v) / RATE + s.get("pause", 0.12)) * FPS)
@@ -178,7 +222,7 @@ def main(path):
     total = float(starts[-1])
 
     with ThreadPoolExecutor(3) as pool:
-        list(pool.map(lambda n: scene_video(src, script["scenes"][n], lengths[n], work / f"s{n}.mp4"), range(len(lengths))))
+        list(pool.map(lambda n: scene_video(src, script["scenes"][n], lengths[n], work / f"s{n}.mp4", box, script["source"].get("crop")), range(len(lengths))))
     (work / "list.txt").write_text("".join(f"file 's{n}.mp4'\n" for n in range(len(lengths))), "utf-8")
 
     layers = [(header(script), 0, total)]
@@ -188,19 +232,22 @@ def main(path):
     for n, s in enumerate(script["scenes"]):
         at, voiced = starts[n], len(voices[n]) / RATE
         add(voice_track, voices[n], at, 0.8)
-        chunks = s["narration"].split("/")
+        chunks = s.get("narration", s.get("line")).split("/")
+        voiced = voiced or lengths[n]
         edges = np.concatenate([[0], np.cumsum([len(c) for c in chunks])]) / sum(map(len, chunks)) * voiced
         chosen = sfx.parse(s.get("sfx"), len(chunks))
         for name, i in chosen:
             add(effects, sfx.make(name), at + edges[i], cfg["sfx_volume"])
         if n and not any(i == 0 for _, i in chosen):
             add(effects, sfx.make("whoosh"), max(0, at - 0.12), cfg["sfx_volume"] * 0.7)   # 場面転換には必ず音をつける
-        if n == last:
+        if n == last and style_of(script) == "classic":
             add(effects, sfx.make("chanchan"), at + voiced + 0.05, cfg["sfx_volume"])
-        for i, c in enumerate(chunks):
+        if "line" in s:
+            layers.append((line_layer(s["line"], box["sub_y"]), at, starts[n + 1]))
+        for i, c in enumerate(chunks if "narration" in s else []):
             end = at + edges[i + 1] if i + 1 < len(chunks) else starts[n + 1]
             shown = c.strip("、。 ")
-            layers.append((text_layer(shown, SUB_Y, 84, "white", "black", 9), at + edges[i], end))
+            layers.append((text_layer(shown, box["sub_y"], 84, "white", "black", 9), at + edges[i], end))
         if s.get("inner"):
             dark, light = GLOW[s.get("inner_color", "yellow")]
             layers.append((text_layer(s["inner"], INNER_Y, 66, "white", dark, 7, light), at + 0.15, starts[n + 1]))
@@ -219,6 +266,9 @@ def main(path):
         x = read_audio(own)
         music = np.resize(x, len(track)) / max(1e-6, np.sqrt(np.mean(x**2))) * 0.1
     music = bgm.duck(music[:len(track)], voice_track) * cfg["bgm_volume"]
+    for n, s in enumerate(script["scenes"]):
+        if s.get("bgm_stop"):                   # 間を作るためにBGMを止める
+            music[int(starts[n] * RATE):int(starts[n + 1] * RATE)] = 0
     end = int(total * RATE)
     music[end - RATE // 2:end] *= np.linspace(1, 0, RATE // 2)
     track = track + voice_track + effects + music

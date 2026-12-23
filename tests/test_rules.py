@@ -11,6 +11,7 @@ import numpy as np  # noqa: E402
 import bgm, discover, post_text, render, sfx, tts  # noqa: E402
 
 CFG = json.loads((ROOT / "config.json").read_text("utf-8"))
+CREDIT = CFG["styles"]["classic"]["credit"]
 SCRIPT = json.loads((ROOT / "scripts/sample-bear.json").read_text("utf-8"))
 
 
@@ -53,8 +54,8 @@ class Rules(unittest.TestCase):
         self.assertEqual({p["genre"] for p in picks}, {"A", "B"})
 
     def test_post_always_has_credit(self):
-        t = post_text.build(SCRIPT, CFG["voicevox_credit"])
-        for part in (SCRIPT["source"]["page"], SCRIPT["source"]["author"], SCRIPT["source"]["license"], CFG["voicevox_credit"]):
+        t = post_text.build(SCRIPT, CREDIT)
+        for part in (SCRIPT["source"]["page"], SCRIPT["source"]["author"], SCRIPT["source"]["license"], CREDIT):
             self.assertIn(part, t["description"])
 
     def test_voice_and_credit_must_match(self):
@@ -69,7 +70,9 @@ class Rules(unittest.TestCase):
         for change in ({"source": {**SCRIPT["source"], "license": ""}}, {"title": ["一行だけ"]},
                        {"scenes": [{"clip": [3, 2], "narration": "あ"}]},
                        {"scenes": [{"clip": [0, 2], "narration": "あ" * 17}]},
-                       {"scenes": [{"clip": [0, 2], "narration": "あ", "sfx": "nope"}]}):
+                       {"scenes": [{"clip": [0, 2], "narration": "あ", "sfx": "nope"}]},
+                       {"scenes": [{"clip": [0, 2], "line": "あ"}]},
+                       {"scenes": [{"clip": [0, 2], "line": "あ", "narration": "あ", "seconds": 2}]}):
             with self.assertRaises(SystemExit):
                 render.check({**SCRIPT, **change})
 
@@ -86,6 +89,8 @@ class Rules(unittest.TestCase):
             x = bgm.make(mood, 12)
             self.assertEqual(len(x), 12 * sfx.RATE)
             self.assertTrue(np.isfinite(x).all() and np.abs(x).max() < 1, mood)
+        for n in (931199, 931200, 931201):       # 端数で長さがずれて止まった不具合の再発防止
+            self.assertEqual(len(bgm.make("comic", n / sfx.RATE)), n)
         voice = np.zeros(len(x)); voice[5 * sfx.RATE:7 * sfx.RATE] = 0.5
         y = bgm.duck(x, voice)
         self.assertTrue(np.allclose(y[6 * sfx.RATE], x[6 * sfx.RATE] * 0.5) and np.allclose(y[:sfx.RATE], x[:sfx.RATE]))

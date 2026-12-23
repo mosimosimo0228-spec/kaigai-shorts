@@ -61,7 +61,7 @@ def make(mood, seconds):
     size = int(RATE * step * 16 * len(chords))
     bar[:len(bar) - size] += bar[size:]          # 余韻を先頭へ回し、つなぎ目なく繰り返す
     loop = bar[:size]
-    n = int(seconds * RATE)
+    n = round(seconds * RATE)
     out = np.tile(loop, n // size + 1)[:n]
     return out / np.sqrt(np.mean(out**2)) * 0.1
 
