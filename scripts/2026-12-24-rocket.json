@@ -1,0 +1,132 @@
+{
+ "style": "skit",
+ "title": [
+  "出勤したロケット",
+  "帰り方がおかしい"
+ ],
+ "credit_on_screen": "引用元：U.S. Space Force (Public domain)",
+ "source": {
+  "id": "commons-195249558",
+  "page": "https://commons.wikimedia.org/wiki/File:CRS_NG-23_Launches_from_Cape_Canaveral_Space_Force_Station_(976967).webm",
+  "author": "U.S. Space Force video by Robert Mason",
+  "license": "Public domain",
+  "license_url": "",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8b/CRS_NG-23_Launches_from_Cape_Canaveral_Space_Force_Station_%28976967%29.webm/CRS_NG-23_Launches_from_Cape_Canaveral_Space_Force_Station_%28976967%29.webm.1080p.vp9.webm"
+ },
+ "scenes": [
+  {
+   "clip": [0.0, 2.6],
+   "focus": 0.446,
+   "zoom": 1.3,
+   "focus_y": 0.49,
+   "narration": "荷物を届けるため/宇宙へ出勤する/ロケットくん",
+   "sfx": ["don", "shakin@2"],
+   "original_volume": 0.3
+  },
+  {
+   "clip": [2.6, 4.2],
+   "focus": 0.446,
+   "zoom": 1.5,
+   "focus_y": 0.5,
+   "line": "今日で4回目だし/余裕っしょ",
+   "seconds": 1.8,
+   "sfx": ["pop"]
+  },
+  {
+   "clip": [14.9, 17.4],
+   "fit": "full",
+   "narration": "約5トンの荷物を/2段目に託すと",
+   "reading": "約五トンの荷物を、二段目に託すと",
+   "sfx": ["whoosh"]
+  },
+  {
+   "clip": [25.2, 26.9],
+   "focus": 0.35,
+   "zoom": 1.8,
+   "focus_y": 0.375,
+   "line": "よし/直帰で",
+   "seconds": 1.6,
+   "sfx": ["myon"],
+   "bgm_stop": true
+  },
+  {
+   "clip": [28.9, 31.4],
+   "focus": 0.43,
+   "zoom": 1.4,
+   "focus_y": 0.92,
+   "narration": "まさかの/自力で地上へUターン",
+   "reading": "まさかの、自力で地上へ、ユーターン",
+   "sfx": ["riser@1", "bikkuri@1"],
+   "original_volume": 0.3
+  },
+  {
+   "clip": [34.2, 36.2],
+   "focus": 0.45,
+   "zoom": 1.7,
+   "focus_y": 0.85,
+   "line": "1回で捨てるの/もったいなくない？",
+   "seconds": 2.0,
+   "sfx": ["pop"]
+  },
+  {
+   "clip": [40.9, 44.0],
+   "focus": 0.66,
+   "zoom": 1.3,
+   "focus_y": 0.7,
+   "narration": "打ち上げから約8分/同じ基地に帰宅",
+   "reading": "打ち上げから約八分、同じ基地に帰宅",
+   "sfx": ["whoosh", "shakin@1"],
+   "original_volume": 0.3
+  },
+  {
+   "clip": [44.4, 46.2],
+   "focus": 0.68,
+   "zoom": 1.5,
+   "focus_y": 0.95,
+   "line": "よっこい/しょっと",
+   "seconds": 1.6,
+   "sfx": ["don@1"],
+   "original_volume": 0.6
+  },
+  {
+   "clip": [47.0, 48.4],
+   "focus": 0.507,
+   "zoom": 1.8,
+   "focus_y": 1.0,
+   "line": "ふぅ…今日は/もう寝るわ",
+   "seconds": 1.8,
+   "sfx": ["myon"]
+  },
+  {
+   "clip": [48.4, 49.2],
+   "focus": 0.507,
+   "zoom": 1.8,
+   "focus_y": 1.0,
+   "narration": "そこへ上司から一言",
+   "sfx": ["riser@end"]
+  },
+  {
+   "clip": [49.2, 50.2],
+   "focus": 0.515,
+   "zoom": 2.2,
+   "focus_y": 0.95,
+   "line": "おかえり！/5回目いつ行ける？",
+   "seconds": 1.9,
+   "sfx": ["bikkuri", "deden@1"],
+   "bgm_stop": true
+  },
+  {
+   "clip": [49.8, 50.8],
+   "focus": 0.515,
+   "zoom": 2.6,
+   "focus_y": 0.92,
+   "line": "…………",
+   "seconds": 1.9,
+   "sfx": ["chin"],
+   "bgm_stop": true
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": ["海外の反応", "ロケット", "宇宙", "着陸", "shorts"],
+ "description": "宇宙ステーションへ荷物を運んだファルコン9の1段目。同じ機体で4回目の飛行を終え、打ち上げから約8分で自力で帰ってきました。※ロケットと上司のセリフは演出です。"
+}
