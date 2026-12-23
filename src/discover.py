@@ -45,6 +45,9 @@ def commons_query(genre, q, limit):
         "prop": "videoinfo", "viprop": "url|size|mime|extmetadata|derivatives",
         "viextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription|DateTimeOriginal",
     })
+    # 200番で返ってくるエラーや空の返事を「0件」と取り違えない（本当に0件なら batchcomplete が付く）
+    if "error" in data or ("query" not in data and "batchcomplete" not in data):
+        raise urllib.error.URLError(str(data.get("error", "空の応答"))[:200])
     out = []
     for page in data.get("query", {}).get("pages", {}).values():
         info = (page.get("videoinfo") or [None])[0]
@@ -100,10 +103,12 @@ def collect(cfg, day, skip, search=commons_query):
                 print(f"検索失敗: {q}: {e}")
                 continue
             total += len(items)
+            before = hits
             for c in items:
                 if c["id"] not in found and usable(c, cfg, skip):
                     found[c["id"]] = {**c, "score": score(c)}
                     hits += 1
+            print(f"  {q}: 検索 {len(items)} 件 / 使用可能 {hits - before} 件")
         print(f"{genre}: 使用可能 {hits} 件")
     if failed == tried:
         raise SystemExit("すべての検索に失敗しました")

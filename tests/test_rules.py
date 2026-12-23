@@ -2,6 +2,7 @@ import json
 import pathlib
 import sys
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -37,6 +38,13 @@ class Rules(unittest.TestCase):
         found, _ = discover.collect(CFG, 0, {"skip"}, fake)
         self.assertEqual({g: asked.count(g) for g in CFG["queries"]}, {"動物": 4, "驚き": 2, "海外文化": 2, "職人・技術": 2})
         self.assertEqual(len(found), 5 * 7)
+
+    def test_error_reply_is_not_zero_results(self):
+        for reply in ({"error": {"code": "ratelimited"}}, {}):
+            with mock.patch.object(discover, "get_json", return_value=reply), self.assertRaises(discover.urllib.error.URLError):
+                discover.commons_query("動物", "otter", 50)
+        with mock.patch.object(discover, "get_json", return_value={"batchcomplete": ""}):
+            self.assertEqual(discover.commons_query("動物", "otter", 50), [])
 
     def test_shortlist_mixes_genres(self):
         items = [{"id": f"{g}{q}{n}", "genre": g, "query": q, "score": n} for g in "AB" for q in "xy" for n in range(5)]
