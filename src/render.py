@@ -250,11 +250,13 @@ def main(path):
         edges = np.concatenate([[0], np.cumsum([len(c) for c in chunks])]) / sum(map(len, chunks)) * voiced
         chosen = sfx.parse(s.get("sfx"), len(chunks))
         for name, i in chosen:
-            add(effects, sfx.make(name), at + edges[i], cfg["sfx_volume"])
+            x = sfx.make(name)
+            begin = at + edges[i] - (len(x) / RATE if name in sfx.ENDS_AT else 0)
+            add(effects, x, max(0, begin), cfg["sfx_volume"])
         if n and not any(i == 0 for _, i in chosen):
             add(effects, sfx.make("whoosh"), max(0, at - 0.12), cfg["sfx_volume"] * 0.7)   # 場面転換には必ず音をつける
         if n == last and style_of(script) == "classic":
-            add(effects, sfx.make("chanchan"), at + voiced + 0.05, cfg["sfx_volume"])
+            add(effects, sfx.make("chin"), at + voiced + 0.05, cfg["sfx_volume"])
         if s.get("rec"):
             layers.append((rec_layer(box), at, starts[n + 1]))
         if "line" in s:
@@ -266,7 +268,7 @@ def main(path):
         if s.get("inner"):
             dark, light = GLOW[s.get("inner_color", "yellow")]
             layers.append((text_layer(s["inner"], INNER_Y, 66, "white", dark, 7, light), at + 0.15, starts[n + 1]))
-            tone = {"yellow": "pop", "red": "shock", "blue": "boing"}[s.get("inner_color", "yellow")]
+            tone = {"yellow": "pop", "red": "bikkuri", "blue": "myon"}[s.get("inner_color", "yellow")]
             add(effects, sfx.make(tone), at + 0.15, cfg["sfx_volume"] * 0.8)
         if has_audio:
             a, b = s["clip"]

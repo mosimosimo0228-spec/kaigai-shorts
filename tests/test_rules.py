@@ -55,7 +55,7 @@ class Rules(unittest.TestCase):
 
     def test_post_always_has_credit(self):
         t = post_text.build(SCRIPT, CREDIT)
-        for part in (SCRIPT["source"]["page"], SCRIPT["source"]["author"], SCRIPT["source"]["license"], CREDIT):
+        for part in ("OtoLogic", SCRIPT["source"]["page"], SCRIPT["source"]["author"], SCRIPT["source"]["license"], CREDIT):
             self.assertIn(part, t["description"])
 
     def test_voice_and_credit_must_match(self):
@@ -79,11 +79,11 @@ class Rules(unittest.TestCase):
     def test_every_sound_is_clean(self):
         for name in sfx.SOUNDS:
             x = sfx.make(name)
-            self.assertTrue(np.isfinite(x).all() and 0.99 <= np.abs(x).max() <= 1.01 and len(x) < 2 * sfx.RATE, name)
-        self.assertEqual(sfx.parse(["don", "ding@2"], 3), [("don", 0), ("ding", 2)])
-        self.assertEqual(sfx.parse("fall@end", 2), [("fall", 2)])
+            self.assertTrue(np.isfinite(x).all() and 0.2 <= np.abs(x).max() <= 1.01 and len(x) <= 5 * sfx.RATE, name)
+        self.assertEqual(sfx.parse(["don", "chin@2"], 3), [("don", 0), ("chin", 2)])
+        self.assertEqual(sfx.parse("deden@end", 2), [("deden", 2)])
         with self.assertRaises(SystemExit):
-            sfx.parse("ding@3", 3)
+            sfx.parse("chin@3", 3)
 
     def test_bgm_fills_the_video_and_ducks(self):
         for mood in bgm.MOODS:

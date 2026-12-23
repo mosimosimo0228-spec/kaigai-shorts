@@ -22,7 +22,7 @@ YouTube Data API のキーを GitHub の Secrets に `YOUTUBE_API_KEY` として
 海外で伸びているショートが並びます。許可を取る相手を探すためのもので、自動では使いません（`docs/permission-message.md`）。
 
 ## 音
-効果音15種とBGM4種は計算で作った自作音なので、著作権の申し立てを受けません。
+効果音10種は [OtoLogic](https://otologic.jp) の素材（CC BY 4.0、出典は `assets/sfx/CREDITS.md`）です。商用利用できますが、**クレジットが必須**なので、説明文に自動で入る「効果音: OtoLogic」の行は消さないでください。BGM4種は計算で作った自作です。
 音量は `config.json` の `sfx_volume` と `bgm_volume`。好きな曲を使うときは `assets/bgm/comic.mp3` のように置くと差し替わります（商用利用できる曲だけ）。
 
 ## 動画の型と声

@@ -3,7 +3,7 @@ import pathlib
 
 import numpy as np
 
-from sfx import RATE, _noise
+from sfx import RATE
 
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / "assets/bgm"
 # テンポ, 4小節のコード(根音からの構成), メロディ(16分音符, None=休み)。数字はMIDIノート番号
@@ -17,6 +17,10 @@ MOODS = {
     "chill": (92, [(41, 4, 7), (43, 4, 7), (40, 3, 7), (45, 3, 7)],
               [0, None, None, 7, None, None, 12, None, None, None, 7, None, 4, None, None, None], 0.5),
 }
+
+
+def _noise(n, seed=1):
+    return np.random.default_rng(seed).uniform(-1, 1, n)
 
 
 def _tone(note, sec, decay, bright):

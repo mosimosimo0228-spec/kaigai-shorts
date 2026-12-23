@@ -59,7 +59,7 @@
   "max_queries_per_genre": 5,
   "min_hits_per_genre": 3,
   "posts_per_day": 1,
-  "sfx_volume": 0.4,
+  "sfx_volume": 0.6,
   "bgm_volume": 0.9,
   "styles": {
     "classic": {

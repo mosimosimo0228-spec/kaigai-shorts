@@ -44,7 +44,9 @@
    "focus_y": 0.85,
    "line": "この辺で俺に/逆らう奴はいない",
    "seconds": 1.8,
-   "sfx": "pop"
+   "sfx": [
+    "pop"
+   ]
   },
   {
    "clip": [
@@ -56,8 +58,8 @@
    "focus_y": 0.6,
    "narration": "そう思っていると/背後から光る目が",
    "sfx": [
-    "riser",
-    "shock@1"
+    "riser@1",
+    "bikkuri@1"
    ]
   },
   {
@@ -70,7 +72,9 @@
    "focus_y": 0.75,
    "line": "お、いいもん/食ってんじゃん",
    "seconds": 1.6,
-   "sfx": "dodon"
+   "sfx": [
+    "don"
+   ]
   },
   {
    "clip": [
@@ -83,8 +87,8 @@
    "line": "え、ちょ、待っ…/それ俺の！！",
    "seconds": 1.8,
    "sfx": [
-    "shakin",
-    "boing@1"
+    "whoosh",
+    "myon@1"
    ],
    "original_volume": 0.9
   },
@@ -112,8 +116,10 @@
    "zoom": 1.35,
    "focus_y": 0.85,
    "line": "…………",
-   "seconds": 1.5,
-   "sfx": "ding",
+   "seconds": 2.0,
+   "sfx": [
+    "chin"
+   ],
    "bgm_stop": true,
    "original_volume": 0.6
   },
@@ -126,7 +132,9 @@
    "zoom": 1.35,
    "focus_y": 0.85,
    "narration": "ふとこちらを見て/一言",
-   "sfx": "pop"
+   "sfx": [
+    "pop"
+   ]
   },
   {
    "clip": [
@@ -138,7 +146,9 @@
    "focus_y": 0.51,
    "line": "……今の/撮ってないよな？",
    "seconds": 2.0,
-   "sfx": "shock",
+   "sfx": [
+    "myon"
+   ],
    "bgm_stop": true
   },
   {
@@ -152,10 +162,10 @@
    "rec": true,
    "narration": "全部バッチリ/撮れていました",
    "sfx": [
-    "shakin",
-    "fall@end"
+    "pop",
+    "deden@end"
    ],
-   "pause": 1.3,
+   "pause": 1.8,
    "original_volume": 0.3
   }
  ],

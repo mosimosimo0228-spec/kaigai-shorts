@@ -24,7 +24,7 @@
    "inner": "(クマ)これ食えるんか…？",
    "inner_color": "red",
    "sfx": [
-    "dodon",
+    "deden",
     "shakin@1"
    ]
   },
@@ -37,7 +37,7 @@
    "reading": "撮ったのは、池に落ちていた、一台のゴープロ。",
    "sfx": [
     "whoosh",
-    "hatena@2"
+    "myon@2"
    ]
   },
   {
@@ -50,8 +50,8 @@
    "inner": "(クマ)なんか落ちてたわ",
    "inner_color": "yellow",
    "sfx": [
-    "riser",
-    "shock@1"
+    "riser@1",
+    "bikkuri@1"
    ]
   },
   {
@@ -63,8 +63,8 @@
    "inner": "(クマ)盛れてる？",
    "inner_color": "blue",
    "sfx": [
-    "pinpon",
-    "fall@2"
+    "shakin",
+    "chin@2"
    ]
   },
   {
@@ -86,9 +86,9 @@
    ],
    "narration": "カメラの持ち主は/クマが撮ったのだから/権利は誰にもないと/映像を無料で公開。",
    "sfx": [
-    "ding",
-    "drumroll@1",
-    "pinpon@3"
+    "pop",
+    "riser@3",
+    "shakin@3"
    ]
   },
   {
@@ -101,7 +101,7 @@
    "inner_color": "yellow",
    "sfx": [
     "whoosh",
-    "buzzer@1"
+    "deden@1"
    ],
    "pause": 1.0
   }
