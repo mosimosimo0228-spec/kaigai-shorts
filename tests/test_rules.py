@@ -81,6 +81,7 @@ class Rules(unittest.TestCase):
             x = sfx.make(name)
             self.assertTrue(np.isfinite(x).all() and 0.99 <= np.abs(x).max() <= 1.01 and len(x) < 2 * sfx.RATE, name)
         self.assertEqual(sfx.parse(["don", "ding@2"], 3), [("don", 0), ("ding", 2)])
+        self.assertEqual(sfx.parse("fall@end", 2), [("fall", 2)])
         with self.assertRaises(SystemExit):
             sfx.parse("ding@3", 3)
 

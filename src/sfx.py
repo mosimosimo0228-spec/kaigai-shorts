@@ -120,7 +120,8 @@ def parse(value, chunks):
     out = []
     for item in [value] if isinstance(value, str) else value or []:
         name, _, at = item.partition("@")
-        if name not in SOUNDS or (at and not (at.isdigit() and int(at) < chunks)):
+        at = str(chunks) if at == "end" else at          # @end は読み終わった直後（落ちの一発に使う）
+        if name not in SOUNDS or (at and not (at.isdigit() and int(at) <= chunks)) or (at == str(chunks) and not item.endswith("@end")):
             raise SystemExit(f"効果音の指定が不正です: {item}（使えるもの: {', '.join(SOUNDS)}）")
         out.append((name, int(at or 0)))
     return out

@@ -83,6 +83,19 @@ def line_layer(text, y):
     return img
 
 
+def rec_layer(box):
+    """録画映像の見返しに見せる枠。隅のかぎ線と赤い丸の REC。"""
+    img = Image.new("RGBA", (W, H))
+    d, m, n = ImageDraw.Draw(img), 44, 90
+    for x, sx in ((m, 1), (W - m, -1)):
+        for y, sy in ((box["top"] + m, 1), (box["bottom"] - m, -1)):
+            d.line((x + sx * n, y, x, y, x, y + sy * n), fill="white", width=8)
+    y = box["top"] + 110
+    d.ellipse((90, y - 20, 130, y + 20), fill=(255, 40, 40))
+    d.text((150, y), "REC", font=font(56), fill="white", stroke_width=4, stroke_fill="black", anchor="lm")
+    return img
+
+
 def skit_header(script):
     """黒い額縁に、丸く太らせた黄色と赤の見出し。左下に引用元。"""
     img, box = Image.new("RGBA", (W, H)), LAYOUT["skit"]
@@ -242,6 +255,8 @@ def main(path):
             add(effects, sfx.make("whoosh"), max(0, at - 0.12), cfg["sfx_volume"] * 0.7)   # 場面転換には必ず音をつける
         if n == last and style_of(script) == "classic":
             add(effects, sfx.make("chanchan"), at + voiced + 0.05, cfg["sfx_volume"])
+        if s.get("rec"):
+            layers.append((rec_layer(box), at, starts[n + 1]))
         if "line" in s:
             layers.append((line_layer(s["line"], box["sub_y"]), at, starts[n + 1]))
         for i, c in enumerate(chunks if "narration" in s else []):
