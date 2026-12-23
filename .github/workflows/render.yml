@@ -18,11 +18,13 @@ jobs:
         ports: ["50021:50021"]
     steps:
       - uses: actions/checkout@v4
-      - name: 台本だけを受け取り、残りは main の内容を使う
+        with: { fetch-depth: 0 }
+      - name: このブランチで足した・直した台本だけを受け取り、残りは main の内容を使う
         run: |
-          mkdir -p "$RUNNER_TEMP/scripts" && cp scripts/*.json "$RUNNER_TEMP/scripts/"
-          git fetch origin main && git checkout -B main origin/main
-          mkdir -p scripts && cp -n "$RUNNER_TEMP"/scripts/*.json scripts/ || true
+          mkdir -p "$RUNNER_TEMP/scripts" && git fetch origin main
+          git diff --name-only --diff-filter=AM origin/main...HEAD -- 'scripts/*.json' | while read -r f; do cp "$f" "$RUNNER_TEMP/scripts/"; done
+          git checkout -B main origin/main && mkdir -p scripts
+          find "$RUNNER_TEMP/scripts" -name '*.json' -exec cp {} scripts/ ';'
       - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-noto-cjk fonts-noto-cjk-extra && pip install -q -r requirements.txt
       - name: 音声エンジンの起動を待つ
         run: timeout 180 sh -c 'until curl -sf http://127.0.0.1:50021/version; do sleep 3; done'
