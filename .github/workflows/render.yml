@@ -1,7 +1,7 @@
 name: 動画の書き出し
 on:
   push:
-    paths: ["scripts/*.json"]
+    paths: ["scripts/*.json", "src/ci_render.py"]
   workflow_dispatch:
 env:
   BOT_CONTACT: ${{ github.server_url }}/${{ github.repository }}

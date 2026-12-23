@@ -1,5 +1,6 @@
 import json
 import pathlib
+import tempfile
 import sys
 import unittest
 from unittest import mock
@@ -8,7 +9,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import numpy as np  # noqa: E402
 
-import bgm, discover, post_text, render, sfx, tts  # noqa: E402
+import bgm, ci_render, discover, post_text, render, sfx, tts  # noqa: E402
 
 CFG = json.loads((ROOT / "config.json").read_text("utf-8"))
 CREDIT = CFG["styles"]["classic"]["credit"]
@@ -52,6 +53,19 @@ class Rules(unittest.TestCase):
         picks = discover.shortlist(items, 6)
         self.assertEqual(len({p["id"] for p in picks}), 6)
         self.assertEqual({p["genre"] for p in picks}, {"A", "B"})
+
+    def test_edited_script_is_rendered_again(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d); script = d / "a.json"; ready = d / "ready"; ready.mkdir()
+            script.write_text('{"x": 1, "y": 2}', "utf-8")
+            self.assertFalse(ci_render.is_done(script, ready))
+            (ready / "a.json").write_text("{}", "utf-8")                       # 印のない古い記録
+            self.assertFalse(ci_render.is_done(script, ready))
+            (ready / "a.json").write_text(json.dumps({"script": ci_render.fingerprint(script)}), "utf-8")
+            script.write_text('{"y": 2,\n "x": 1}', "utf-8")
+            self.assertTrue(ci_render.is_done(script, ready))
+            script.write_text('{"x": 1, "y": 3}', "utf-8")
+            self.assertFalse(ci_render.is_done(script, ready))
 
     def test_post_always_has_credit(self):
         t = post_text.build(SCRIPT, CREDIT)
