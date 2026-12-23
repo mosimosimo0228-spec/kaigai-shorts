@@ -23,10 +23,20 @@ class Rules(unittest.TestCase):
             self.assertFalse(discover.license_ok(name, CFG["allowed_licenses"]), name)
 
     def test_queries_rotate_through_everything(self):
-        every = {(g, q) for g, qs in CFG["queries"].items() for q in qs}
-        days = [discover.todays_queries(CFG, d) for d in range(5)]
-        self.assertTrue(all(len(d) == CFG["queries_per_day"] for d in days))
-        self.assertEqual({q for d in days for q in d}, every)
+        first = {(g, q) for d in range(5) for g, qs in discover.todays_queries(CFG, d).items() for q in qs[:CFG["queries_per_genre"]]}
+        self.assertEqual(first, {(g, q) for g, qs in CFG["queries"].items() for q in qs})
+
+    def test_thin_genre_gets_more_searches(self):
+        asked = []
+
+        def fake(genre, q, limit):
+            asked.append(genre)
+            n = 5 if genre != "動物" or asked.count("動物") >= 4 else 0
+            return [{"id": f"{q}{i}", "license": "CC0", "duration": 20, "height": 1080, "width": 1080, "description": ""} for i in range(n)]
+
+        found, _ = discover.collect(CFG, 0, {"skip"}, fake)
+        self.assertEqual({g: asked.count(g) for g in CFG["queries"]}, {"動物": 4, "驚き": 2, "海外文化": 2, "職人・技術": 2})
+        self.assertEqual(len(found), 5 * 7)
 
     def test_shortlist_mixes_genres(self):
         items = [{"id": f"{g}{q}{n}", "genre": g, "query": q, "score": n} for g in "AB" for q in "xy" for n in range(5)]

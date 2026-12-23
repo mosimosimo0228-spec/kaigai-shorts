@@ -70,22 +70,44 @@ def commons_query(genre, q, limit):
 
 
 def todays_queries(cfg, day):
-    """検索語を日替わりで選ぶ。毎日ちがう素材に出会え、相手のサーバーにも負担をかけない。"""
-    lists = [[(g, q) for q in qs] for g, qs in cfg["queries"].items()]
-    n = max(1, cfg["queries_per_day"] // len(lists))
-    return [qs[(day * n + i) % len(qs)] for qs in lists for i in range(min(n, len(qs)))]
+    """ジャンルごとに検索語を日替わりの順番で並べる。毎日ちがう素材に出会うため。"""
+    out = {}
+    for genre, qs in cfg["queries"].items():
+        start = day * cfg["queries_per_genre"] % len(qs)
+        out[genre] = qs[start:] + qs[:start]
+    return out
 
 
-def commons(cfg):
-    jobs, failed = todays_queries(cfg, dt.date.today().toordinal()), 0
-    for genre, q in jobs:
-        try:
-            yield from commons_query(genre, q, cfg["per_query"])
-        except (urllib.error.URLError, TimeoutError) as e:
-            failed += 1
-            print(f"検索失敗: {q}: {e}")
-    if failed == len(jobs):
+def usable(c, cfg, skip):
+    return (c["id"] not in skip and license_ok(c["license"], cfg["allowed_licenses"])
+            and cfg["min_seconds"] <= c["duration"] <= cfg["max_seconds"]
+            and min(c["height"], c["width"]) >= cfg["min_height"])
+
+
+def collect(cfg, day, skip, search=commons_query):
+    """使える動画を集める。少ないジャンルは、上限まで次の検索語も試す。"""
+    found, total, tried, failed = {}, 0, 0, 0
+    for genre, qs in todays_queries(cfg, day).items():
+        hits = 0
+        for n, q in enumerate(qs[:cfg["max_queries_per_genre"]]):
+            if n >= cfg["queries_per_genre"] and hits >= cfg["min_hits_per_genre"]:
+                break
+            tried += 1
+            try:
+                items = search(genre, q, cfg["per_query"])
+            except (urllib.error.URLError, TimeoutError) as e:
+                failed += 1
+                print(f"検索失敗: {q}: {e}")
+                continue
+            total += len(items)
+            for c in items:
+                if c["id"] not in found and usable(c, cfg, skip):
+                    found[c["id"]] = {**c, "score": score(c)}
+                    hits += 1
+        print(f"{genre}: 使用可能 {hits} 件")
+    if failed == tried:
         raise SystemExit("すべての検索に失敗しました")
+    return list(found.values()), total
 
 
 def score(c):
@@ -144,21 +166,11 @@ def watchlist(key):
 def main():
     cfg = load("config.json", {})
     used = {u["id"] for u in load("data/used.json", [])}
-    seen, total = {}, 0
-    for c in commons(cfg):
-        total += 1
-        if c["id"] in used or c["id"] in seen or not license_ok(c["license"], cfg["allowed_licenses"]):
-            continue
-        if not cfg["min_seconds"] <= c["duration"] <= cfg["max_seconds"]:
-            continue
-        if min(c["height"], c["width"]) < cfg["min_height"]:
-            continue
-        c["score"] = score(c)
-        seen[c["id"]] = c
-    picks = shortlist(list(seen.values()), cfg["shortlist_size"])
+    found, total = collect(cfg, dt.date.today().toordinal(), used)
+    picks = shortlist(found, cfg["shortlist_size"])
     save("data/candidates.json", {"date": dt.date.today().isoformat(), "found": total,
-                                  "usable": len(seen), "items": picks})
-    print(f"検索 {total} 件 / 使用可能 {len(seen)} 件 / 候補 {len(picks)} 件")
+                                  "usable": len(found), "items": picks})
+    print(f"検索 {total} 件 / 使用可能 {len(found)} 件 / 候補 {len(picks)} 件")
     if os.environ.get("YOUTUBE_API_KEY"):
         old = {v["url"]: v["permission"] for v in load("data/watchlist.json", [])}
         items = watchlist(os.environ["YOUTUBE_API_KEY"])
