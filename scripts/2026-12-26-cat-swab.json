@@ -1,0 +1,179 @@
+{
+ "style": "skit",
+ "title": [
+  "綿棒に命かける猫",
+  "床に落ちた瞬間…"
+ ],
+ "credit_on_screen": "引用元：User:Tet (CC0)",
+ "source": {
+  "id": "commons-99462733",
+  "page": "https://commons.wikimedia.org/wiki/File:Moomin1.webm",
+  "author": "User:Tet",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Moomin1.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "scenes": [
+  {
+   "clip": [
+    13.6,
+    15.0
+   ],
+   "focus": 0.4,
+   "zoom": 1.15,
+   "focus_y": 0.2,
+   "narration": "たった1本の綿棒に/全力を出す猫",
+   "reading": "たった一本の綿棒に、全力を出すねこ",
+   "original_volume": 0.3,
+   "sfx": [
+    "don",
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    11.9,
+    13.1
+   ],
+   "focus": 0.1,
+   "zoom": 1.3,
+   "focus_y": 0.7,
+   "line": "あの青い棒は/私の生きがい",
+   "seconds": 2.0,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    3.7,
+    5.1
+   ],
+   "focus": 0.5,
+   "zoom": 1.1,
+   "focus_y": 0.35,
+   "narration": "目の前で振られると/この大ジャンプ",
+   "reading": "目の前で振られると、この大ジャンプ",
+   "original_volume": 0.3,
+   "sfx": [
+    "riser@1",
+    "bikkuri@1"
+   ]
+  },
+  {
+   "clip": [
+    0.2,
+    1.8
+   ],
+   "focus": 0.5,
+   "zoom": 1.0,
+   "focus_y": 0.4,
+   "narration": "後ろの招き猫っぽい/置物も見守る中",
+   "reading": "後ろの招き猫っぽい置物も、見守るなか",
+   "sfx": [
+    "myon@1"
+   ]
+  },
+  {
+   "clip": [
+    9.1,
+    10.0
+   ],
+   "focus": 0.7,
+   "zoom": 1.05,
+   "focus_y": 0.1,
+   "line": "もらったぁぁ！！",
+   "seconds": 1.5,
+   "original_volume": 0.6,
+   "sfx": [
+    "don"
+   ]
+  },
+  {
+   "clip": [
+    15.0,
+    16.6
+   ],
+   "focus": 0.5,
+   "zoom": 1.0,
+   "focus_y": 0.5,
+   "narration": "ところが次の瞬間/綿棒は床へ",
+   "reading": "ところが次の瞬間、綿棒は床へ",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "clip": [
+    16.8,
+    17.6
+   ],
+   "focus": 0.5,
+   "zoom": 1.0,
+   "focus_y": 0.2,
+   "line": "…………",
+   "seconds": 1.8,
+   "bgm_stop": true,
+   "sfx": [
+    "chin"
+   ]
+  },
+  {
+   "clip": [
+    17.4,
+    18.6
+   ],
+   "focus": 0.5,
+   "zoom": 1.0,
+   "focus_y": 0.2,
+   "narration": "実は猫は/同じオモチャに/飽きやすいという研究も",
+   "reading": "じつはねこは、同じオモチャに飽きやすい、という研究も",
+   "sfx": [
+    "shakin@2"
+   ]
+  },
+  {
+   "clip": [
+    18.0,
+    19.0
+   ],
+   "focus": 1.0,
+   "zoom": 2.2,
+   "focus_y": 0.14,
+   "line": "……なにそれ/ゴミ？",
+   "seconds": 2.2,
+   "bgm_stop": true,
+   "sfx": [
+    "myon",
+    "deden@1"
+   ]
+  },
+  {
+   "clip": [
+    13.6,
+    15.0
+   ],
+   "focus": 0.4,
+   "zoom": 1.15,
+   "focus_y": 0.2,
+   "rec": true,
+   "narration": "なお数秒前の/本人がこちら",
+   "reading": "なお数秒前の本人が、こちら",
+   "pause": 1.3,
+   "original_volume": 0.3,
+   "sfx": [
+    "pop",
+    "deden@end"
+   ]
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "動物",
+  "猫",
+  "ねこ",
+  "shorts"
+ ],
+ "description": "綿棒1本に全力でジャンプする猫。ところが綿棒が床に落ちると…。猫は同じオモチャにはすぐ慣れて遊びをやめやすい、という研究報告もあります（Hallら、2002年）。※猫のセリフは演出です。"
+}
