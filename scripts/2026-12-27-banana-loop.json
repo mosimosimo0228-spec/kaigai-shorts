@@ -1,0 +1,161 @@
+{
+ "style": "skit",
+ "title": [
+  "バナナ早食い宣言",
+  "なのに減らない…"
+ ],
+ "credit_on_screen": "引用元：Wikimedia Commons (Public domain)",
+ "source": {
+  "id": "commons-103565239",
+  "page": "https://commons.wikimedia.org/wiki/File:Boucle_1-lot3_sansperf.webm",
+  "author": "Unknown author Unknown author",
+  "license": "Public domain",
+  "license_url": "",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/ae/Boucle_1-lot3_sansperf.webm/Boucle_1-lot3_sansperf.webm.1080p.vp9.webm"
+ },
+ "scenes": [
+  {
+   "clip": [
+    0.4,
+    2.8
+   ],
+   "fit": "full",
+   "narration": "バナナを持った/サルが一匹",
+   "sfx": [
+    "don",
+    "shakin@1"
+   ],
+   "reading": "バナナを持った、サルが一匹"
+  },
+  {
+   "clip": [
+    2.8,
+    4.8
+   ],
+   "focus": 0.5,
+   "zoom": 1.4,
+   "focus_y": 0.1,
+   "line": "こんなの/3秒で完食よ",
+   "seconds": 2.0,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    5.0,
+    7.6
+   ],
+   "fit": "full",
+   "narration": "実はこれ/写真ではなく/色刷りで作った映像",
+   "sfx": [
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    8.4,
+    10.4
+   ],
+   "focus": 0.5,
+   "zoom": 1.6,
+   "focus_y": 0.1,
+   "line": "……あれ？/全然へらないぞ",
+   "seconds": 2.0,
+   "sfx": [
+    "myon@1"
+   ]
+  },
+  {
+   "clip": [
+    10.6,
+    13.8
+   ],
+   "fit": "full",
+   "narration": "こういう印刷の映像は/1898年ごろから/おもちゃの映写機で/大活躍",
+   "sfx": [],
+   "reading": "こういう印刷の映像は、せんはっぴゃくきゅうじゅうはちねんごろから、おもちゃの映写機で大活躍"
+  },
+  {
+   "clip": [
+    6.4,
+    8.4
+   ],
+   "fit": "full",
+   "narration": "しかも両端をつなぎ/輪っかにして回すと",
+   "sfx": [
+    "riser@1",
+    "bikkuri@1"
+   ],
+   "reading": "しかも両端をつなぎ、わっかにして回すと"
+  },
+  {
+   "clip": [
+    14.0,
+    15.8
+   ],
+   "focus": 0.5,
+   "zoom": 1.4,
+   "focus_y": 0.1,
+   "line": "よっしゃ！/ついに完食！",
+   "seconds": 1.8,
+   "sfx": [
+    "shakin"
+   ]
+  },
+  {
+   "clip": [
+    16.3,
+    18.3
+   ],
+   "bgm_stop": true,
+   "focus": 0.5,
+   "zoom": 1.9,
+   "focus_y": 0.1,
+   "line": "…………",
+   "seconds": 1.9,
+   "sfx": [
+    "chin"
+   ]
+  },
+  {
+   "clip": [
+    16.3,
+    18.6
+   ],
+   "rec": true,
+   "fit": "full",
+   "narration": "バナナは/何度でも復活する",
+   "sfx": [
+    "whoosh",
+    "don@1"
+   ],
+   "reading": "バナナは何度でも復活する"
+  },
+  {
+   "clip": [
+    18.8,
+    20.8
+   ],
+   "pause": 1.3,
+   "focus": 0.5,
+   "zoom": 1.4,
+   "focus_y": 0.1,
+   "line": "こんなの/3秒で完食よ",
+   "seconds": 2.0,
+   "sfx": [
+    "myon",
+    "deden@end"
+   ]
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "サル",
+  "バナナ",
+  "レトロ",
+  "shorts"
+ ],
+ "description": "バナナを食べるサルの、色刷り（クロモリトグラフ）のループ映像です。こうした印刷フィルムは1898年ごろから、おもちゃの映写機などで楽しまれました。輪っかになっているので、サルは何度でも食べ直します。※サルのセリフは演出です。"
+}
