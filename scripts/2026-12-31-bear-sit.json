@@ -1,0 +1,187 @@
+{
+ "style": "skit",
+ "title": [
+  "背筋ピンのクマ",
+  "10秒ももたない"
+ ],
+ "credit_on_screen": "引用元：Alexander Grebenkov (CC BY 3.0)",
+ "source": {
+  "id": "commons-109069700",
+  "page": "https://commons.wikimedia.org/wiki/File:Bear_at_Kaliningrad_Zoo.webm",
+  "author": "Alexander Grebenkov",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bear_at_Kaliningrad_Zoo.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "scenes": [
+  {
+   "clip": [
+    1.6,
+    3.8
+   ],
+   "focus": 0.3,
+   "zoom": 1.2,
+   "focus_y": 0.35,
+   "narration": "人みたいに/座るクマがいた",
+   "sfx": [
+    "don",
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    3.8,
+    5.8
+   ],
+   "focus": 0.3,
+   "zoom": 1.5,
+   "focus_y": 0.28,
+   "line": "今日から俺は/上品なクマで行く",
+   "seconds": 2.1,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    5.7,
+    7.7
+   ],
+   "focus": 0.3,
+   "zoom": 1.2,
+   "focus_y": 0.35,
+   "narration": "クマは人と同じで/かかとをつける歩き方",
+   "reading": "クマは人と同じで、かかとをつける歩き方",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "clip": [
+    5.0,
+    7.0
+   ],
+   "focus": 0.3,
+   "zoom": 1.2,
+   "focus_y": 0.35,
+   "line": "背筋を伸ばすなんて/朝メシ前よ",
+   "seconds": 1.9,
+   "sfx": [
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    7.8,
+    9.9
+   ],
+   "focus": 0.45,
+   "zoom": 1.2,
+   "focus_y": 0.45,
+   "line": "あ〜無理/腰きた",
+   "seconds": 2.0,
+   "sfx": [
+    "riser@1",
+    "myon@1"
+   ],
+   "bgm_stop": true
+  },
+  {
+   "clip": [
+    11.0,
+    13.4
+   ],
+   "focus": 0.6,
+   "zoom": 1.4,
+   "focus_y": 0.52,
+   "narration": "上品なクマ/10秒もたず終了",
+   "reading": "上品なクマ、十秒もたず終了",
+   "sfx": [
+    "don@1"
+   ]
+  },
+  {
+   "clip": [
+    15.2,
+    17.4
+   ],
+   "focus": 0.85,
+   "zoom": 1.5,
+   "focus_y": 0.53,
+   "line": "まあ誰も/見てないっしょ",
+   "seconds": 1.9,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    22.7,
+    24.7
+   ],
+   "focus": 0.6,
+   "zoom": 1.4,
+   "focus_y": 0.52,
+   "narration": "そう言って/ふと前を見ると",
+   "sfx": [
+    "riser@1",
+    "bikkuri@1"
+   ]
+  },
+  {
+   "clip": [
+    28.3,
+    30.3
+   ],
+   "focus": 0.55,
+   "zoom": 2.2,
+   "focus_y": 0.48,
+   "line": "…………",
+   "seconds": 1.8,
+   "sfx": [
+    "chin"
+   ],
+   "bgm_stop": true
+  },
+  {
+   "clip": [
+    32.0,
+    34.2
+   ],
+   "focus": 0.55,
+   "zoom": 1.8,
+   "focus_y": 0.5,
+   "line": "ち、違うんです/今のは休憩で",
+   "seconds": 2.0,
+   "sfx": [
+    "myon"
+   ]
+  },
+  {
+   "clip": [
+    1.6,
+    3.9
+   ],
+   "focus": 0.3,
+   "zoom": 1.6,
+   "focus_y": 0.27,
+   "rec": true,
+   "line": "動画にするなら/ここだけで頼む",
+   "seconds": 2.3,
+   "sfx": [
+    "bikkuri",
+    "deden@end"
+   ],
+   "pause": 1.3
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "動物",
+  "クマ",
+  "動物園",
+  "shorts"
+ ],
+ "description": "動物園で人のようにちょこんと座っていたクマ。上品な姿勢はいつまで続くのか…。クマは人と同じように、足の裏をかかとまで地面につけて歩く動物です。※クマのセリフは演出です。"
+}
