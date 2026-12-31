@@ -1,0 +1,160 @@
+{
+ "style": "skit",
+ "title": [
+  "ゆっくり食べたい",
+  "親ガラスの背後に"
+ ],
+ "credit_on_screen": "引用元：Elfix (CC0)",
+ "source": {
+  "id": "commons-136823682",
+  "page": "https://commons.wikimedia.org/wiki/File:Bois_de_Vincennes,_Crow_begging_for_food.webm",
+  "author": "Elfix",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Bois_de_Vincennes%2C_Crow_begging_for_food.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "scenes": [
+  {
+   "clip": [
+    3.5,
+    4.8
+   ],
+   "focus": 0.152,
+   "zoom": 1.6,
+   "focus_y": 0.653,
+   "narration": "親ガラスの/平和なごはんは/秒で終了",
+   "reading": "親ガラスの、平和なごはんは、秒で終了",
+   "sfx": [
+    "don",
+    "shakin@2"
+   ]
+  },
+  {
+   "clip": [
+    1.2,
+    2.6
+   ],
+   "focus": 1,
+   "zoom": 1.7,
+   "focus_y": 0.714,
+   "line": "今日こそ/一人で食べる",
+   "seconds": 2.0,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    2.8,
+    4.2
+   ],
+   "focus": 0,
+   "zoom": 1.35,
+   "focus_y": 0.713,
+   "line": "ねえ！/ごはん！！",
+   "seconds": 1.7,
+   "sfx": [
+    "bikkuri"
+   ]
+  },
+  {
+   "clip": [
+    5.0,
+    6.8
+   ],
+   "focus": 0.372,
+   "zoom": 1.8,
+   "focus_y": 0.61,
+   "narration": "口の中が赤いのは/子ガラスの目印",
+   "reading": "口の中が赤いのは、子ガラスの目印",
+   "sfx": [
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    6.9,
+    9.2
+   ],
+   "focus": 0.525,
+   "zoom": 1.6,
+   "focus_y": 0.52,
+   "line": "いや君/サイズ一緒だよね？",
+   "seconds": 2.2,
+   "sfx": [
+    "myon@1"
+   ]
+  },
+  {
+   "clip": [
+    11.4,
+    13.2
+   ],
+   "focus": 0.614,
+   "zoom": 1.7,
+   "focus_y": 0.52,
+   "narration": "日本にもいる/ハシボソガラス",
+   "reading": "日本にもいる、ハシボソガラス",
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    13.6,
+    15.2
+   ],
+   "focus": 0.601,
+   "zoom": 1.9,
+   "focus_y": 0.457,
+   "narration": "逃げても/翼バタバタで/ぴったり追走",
+   "reading": "逃げても、つばさバタバタで、ぴったり追走",
+   "sfx": [
+    "riser@2",
+    "don@2"
+   ],
+   "original_volume": 0.3
+  },
+  {
+   "clip": [
+    15.2,
+    16.0
+   ],
+   "focus": 0.614,
+   "zoom": 1.7,
+   "focus_y": 0.374,
+   "line": "……もう/何もないから",
+   "seconds": 2.2,
+   "sfx": [
+    "chin"
+   ],
+   "bgm_stop": true
+  },
+  {
+   "clip": [
+    16.0,
+    16.8
+   ],
+   "focus": 0.533,
+   "zoom": 2.4,
+   "focus_y": 0.366,
+   "line": "じゃあ/晩ごはんは？",
+   "seconds": 2.2,
+   "sfx": [
+    "myon",
+    "deden@end"
+   ],
+   "bgm_stop": true,
+   "pause": 1.3
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "カラス",
+  "鳥",
+  "動物",
+  "shorts"
+ ],
+ "description": "パリのヴァンセンヌの森で撮影。親のハシボソガラスが食べ物を拾うと、すぐに子ガラスが追いかけてきました。※カラスのセリフは演出です。"
+}
