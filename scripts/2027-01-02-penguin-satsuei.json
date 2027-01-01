@@ -1,0 +1,165 @@
+{
+ "style": "skit",
+ "title": [
+  "完璧にキメたい",
+  "ペンギンの撮影中"
+ ],
+ "credit_on_screen": "引用元：jeff~ (CC BY 2.0)",
+ "source": {
+  "id": "commons-66199432",
+  "page": "https://commons.wikimedia.org/wiki/File:King_penguin_(Aptenodytes_patagonicus)_preening.webm",
+  "author": "jeff~",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c8/King_penguin_%28Aptenodytes_patagonicus%29_preening.webm?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+ },
+ "scenes": [
+  {
+   "clip": [
+    11.3,
+    13.3
+   ],
+   "narration": "撮影の前に/身だしなみに/本気モード",
+   "reading": "撮影の前に、身だしなみに、本気モード",
+   "sfx": [
+    "don",
+    "shakin@2"
+   ]
+  },
+  {
+   "clip": [
+    2.0,
+    4.0
+   ],
+   "line": "仕上がるまで/撮らないでね",
+   "seconds": 2.0,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    6.2,
+    9.4
+   ],
+   "narration": "首をぐいっと曲げて/胸も翼も/念入りに",
+   "reading": "首をぐいっと曲げて、胸も、翼も、念入りに",
+   "sfx": [
+    "whoosh"
+   ]
+  },
+  {
+   "clip": [
+    9.4,
+    11.3
+   ],
+   "narration": "羽づくろいは/水をはじく羽の/お手入れ",
+   "reading": "はづくろいは、水をはじくはねの、お手入れ",
+   "sfx": [
+    "pop@1"
+   ]
+  },
+  {
+   "clip": [
+    14.4,
+    15.6
+   ],
+   "line": "よし、完璧！/お待たせ",
+   "seconds": 1.8,
+   "zoom": 1.3,
+   "focus": 0.3,
+   "focus_y": 0.2,
+   "bgm_stop": true,
+   "sfx": [
+    "shakin@1"
+   ]
+  },
+  {
+   "clip": [
+    16.0,
+    18.4
+   ],
+   "narration": "ところがカメラは/すーっと横へ",
+   "sfx": [
+    "riser@1",
+    "bikkuri@1"
+   ]
+  },
+  {
+   "clip": [
+    19.0,
+    21.4
+   ],
+   "line": "どうも/本日の主役です",
+   "seconds": 2.0,
+   "sfx": [
+    "don"
+   ]
+  },
+  {
+   "clip": [
+    23.9,
+    25.9
+   ],
+   "line": "ちょっと！？/私の撮影は？",
+   "seconds": 1.8,
+   "sfx": [
+    "myon"
+   ]
+  },
+  {
+   "clip": [
+    26.9,
+    28.7
+   ],
+   "line": "…………",
+   "seconds": 1.8,
+   "zoom": 1.8,
+   "focus": 0.56,
+   "focus_y": 0.05,
+   "bgm_stop": true,
+   "sfx": [
+    "chin"
+   ]
+  },
+  {
+   "clip": [
+    26.9,
+    28.9
+   ],
+   "line": "…仕上げ直すから/まだ撮らないでね",
+   "seconds": 2.3,
+   "zoom": 1.8,
+   "focus": 0.56,
+   "focus_y": 0.05,
+   "bgm_stop": true,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "clip": [
+    28.4,
+    28.9
+   ],
+   "narration": "ちなみに/この動画/もう終わります",
+   "reading": "ちなみに、この動画、もう終わります",
+   "zoom": 2.0,
+   "focus": 0.56,
+   "focus_y": 0.05,
+   "pause": 1.0,
+   "sfx": [
+    "deden@end"
+   ]
+  }
+ ],
+ "bgm": "comic",
+ "hashtags": [
+  "海外の反応",
+  "ペンギン",
+  "旭山動物園",
+  "動物",
+  "shorts"
+ ],
+ "description": "北海道の旭山動物園で撮影されたキングペンギン。念入りに羽づくろいをしていたら、カメラは別のペンギンのほうへ…。※ペンギンのセリフは演出です。"
+}
